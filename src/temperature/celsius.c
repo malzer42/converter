@@ -24,7 +24,7 @@ void celsius(void)
 
     /* Section: input   */
     double fahrenheit_ = 0.0;
-    bool answer = 0;
+    bool answer ;
 
     do{
         printf("\n\t\t\t\t\t\t\tEnter the value of °F to convert to °C  :? ");
