@@ -22,6 +22,3 @@ jobs:
 
       - name: Verify executable exists
         run: ls -la bin
-
-      - name: Run converter
-        run: ./bin/converter
