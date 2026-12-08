@@ -1,21 +1,40 @@
-*.kdevelop
-xml
-perlmod
-latex
-html
-man
-def
+# CMake build directories
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Compiled binaries
+bin/
 *.o
-*.tag
-*.*~
-Doxyfile
-*.tmp
-err
-converter.kdevelop.*
-Makefile~
-*kdevses
-*.exe
-converter
-parking_lot.txt
-.vscode
-*.json
+*.a
+*.so
+*.out
+
+# Generated utilities
+tools/generate_hash
+
+# Passwords and secrets
+*.hash
+*.key
+*.pem
+.env
+.env.*
+
+# Editor files
+.vscode/
+.idea/
+*~
+*.swp
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+    
+

@@ -1,0 +1,31 @@
+# Git
+.git/
+.gitignore
+
+# Build artifacts
+build/
+bin/
+CMakeFiles/
+*.o
+*.a
+*.so
+
+# Generated executables
+tools/generate_hash
+
+# Secrets
+*.hash
+*.key
+*.pem
+.env
+.env.*
+
+# Editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Documentation
+README.md

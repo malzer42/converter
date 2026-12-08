@@ -1,14 +1,50 @@
-# Use an official C++ runtime as a parent image
-FROM gcc:latest
+# ======================================
+# STAGE 1: BUILD
+# ======================================
 
-# Set the working directory inside the container
+FROM debian:bookworm-slim AS builder
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    libargon2-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+COPY . .
+
+RUN cmake -S . -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/opt/converter
+
+RUN cmake --build build --parallel
+
+RUN cmake --install build
+
+
+# ======================================
+# STAGE 2: RUNTIME
+# ======================================
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y \
+    libargon2-1 \
+    coreutils \
+    ncurses-bin \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
-# Copy the local project files to the container
-COPY . /app
+COPY --from=builder /opt/converter/bin/converter /app/converter
 
-# Compile the program using the Makefile
-RUN make
+RUN useradd --create-home converteruser
 
-# Command to run the program
-CMD ["make", "run"]
+USER converteruser
+
+ENV TERM=xterm
+
+ENTRYPOINT ["/app/converter"]
+
+
