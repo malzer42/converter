@@ -26,4 +26,4 @@ jobs:
         run: cmake --build build --parallel
 
       - name: Verify executable exists
-        run: ls -la bin
+        run: test -f bin/converter
